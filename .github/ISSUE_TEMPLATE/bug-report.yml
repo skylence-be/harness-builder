@@ -1,0 +1,99 @@
+name: Bug Report
+description: Something is broken or behaving unexpectedly
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Fill in as much detail as you can — the more context, the faster we can fix it.
+  - type: input
+    id: version
+    attributes:
+      label: Skylence version
+      description: Output of `sky --version`
+      placeholder: "sha-abc1234"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux (amd64)
+        - Linux (arm64)
+        - Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: How are you running Skylence?
+      options:
+        - "sky run (CLI, one-shot)"
+        - "sky serve + HTTP MCP"
+        - "sky mcp stdio"
+        - "sky daemon (background service)"
+    validations:
+      required: true
+  - type: dropdown
+    id: isolation
+    attributes:
+      label: Claude isolation mode
+      description: Check `sky doctor` for your isolation setting
+      options:
+        - strict (--bare, ANTHROPIC_API_KEY)
+        - loose (ambient OAuth)
+        - unknown
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly. Include exact error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps to reproduce. Include the .sky workflow if relevant.
+      placeholder: |
+        1. Create a workflow with...
+        2. Run `sky run .sky/workflows/foo.sky`
+        3. See error...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste relevant output from `sky logs --run <id>` or the daemon log.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow file (if relevant)
+      description: Paste the .sky workflow that triggers the issue.
+      render: yaml
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for duplicates
+          required: true
+        - label: I am on the latest version of Skylence
+          required: false

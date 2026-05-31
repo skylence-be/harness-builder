@@ -1,0 +1,53 @@
+name: Feature Request
+description: Propose a new capability or improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe what you want and why. Focus on the problem, not just the solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem this solves
+      description: What are you trying to do that you currently cannot?
+      placeholder: "I'm trying to... but there's no way to..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How would you like this to work?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Have you worked around this? What did you try?
+    validations:
+      required: false
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface does this affect?
+      options:
+        - Workflow runner (sky run / sky serve)
+        - .sky workflow format / parser
+        - sky lint
+        - MCP server tools
+        - Hashline file editor
+        - sky library (workflow management)
+        - sky setup / doctor / config
+        - Daemon / background service
+        - Other / cross-cutting
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to submit a pull request for this
+          required: false

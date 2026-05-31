@@ -1,0 +1,50 @@
+name: Documentation Issue
+description: Missing, incorrect, or unclear documentation
+labels: ["docs"]
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: Documentation section
+      options:
+        - ".sky workflow format reference"
+        - "sky lint codes (SKY-WF-*, SKY-CFG-*)"
+        - "CLI commands reference"
+        - "MCP server tools"
+        - "Hashline editor (skylence_edit)"
+        - "Deployment / Docker"
+        - "Configuration (config.yaml / env vars)"
+        - "GitHub Action"
+        - "Getting started / setup"
+        - "Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Type of problem
+      options:
+        - Missing — topic not documented at all
+        - Incorrect — documented behavior doesn't match reality
+        - Unclear — confusing or ambiguous wording
+        - Outdated — correct for an older version
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link to the affected page (if any)
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the problem
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement (optional)
+    validations:
+      required: false

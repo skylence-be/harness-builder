@@ -1,0 +1,57 @@
+name: Workflow / .sky Format Issue
+description: Problem with parsing, executing, or linting a .sky workflow file
+labels: ["bug", "workflow", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for issues specific to `.sky` workflow files — parse errors, runtime failures, or unexpected lint results.
+  - type: input
+    id: version
+    attributes:
+      label: Skylence version
+      placeholder: "sha-abc1234"
+    validations:
+      required: true
+  - type: dropdown
+    id: failure-mode
+    attributes:
+      label: Where does the failure occur?
+      options:
+        - "sky lint — lint-time parse error"
+        - "sky lint — unexpected lint warning/error"
+        - "sky run — workflow fails to start"
+        - "sky run — workflow crashes mid-execution"
+        - "sky run — wrong trigger matching"
+        - "sky run — template variable not substituted"
+        - "sky run — chain_from / node ordering issue"
+    validations:
+      required: true
+  - type: input
+    id: lint-code
+    attributes:
+      label: Lint error code (if applicable)
+      description: e.g. SKY-WF-001, SKY-CFG-003
+      placeholder: "SKY-WF-"
+    validations:
+      required: false
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Minimal workflow that reproduces the issue
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error output
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
