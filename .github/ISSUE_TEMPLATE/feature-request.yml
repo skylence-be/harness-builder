@@ -1,33 +1,31 @@
 name: Feature Request
 description: Propose a new capability or improvement
+title: "[feature]: "
 labels: ["enhancement"]
+assignees: []
 body:
   - type: markdown
     attributes:
       value: |
-        Describe what you want and why. Focus on the problem, not just the solution.
+        > **Bug?** Use the [Bug Report](?template=bug-report.yml) template instead.
+        > Focus on the *problem* you're solving, not just the solution — it helps us find the best approach.
   - type: textarea
     id: problem
     attributes:
       label: Problem this solves
-      description: What are you trying to do that you currently cannot?
-      placeholder: "I'm trying to... but there's no way to..."
+      description: What are you trying to do that Skylence currently doesn't support?
+      placeholder: |
+        As a developer running sky workflows in CI, I need to...
+        Currently I have to work around it by...
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
       label: Proposed solution
-      description: How would you like this to work?
+      description: How would you like this to work? Be as specific as you can.
     validations:
       required: true
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Alternatives considered
-      description: Have you worked around this? What did you try?
-    validations:
-      required: false
   - type: dropdown
     id: surface
     attributes:
@@ -37,17 +35,34 @@ body:
         - .sky workflow format / parser
         - sky lint
         - MCP server tools
-        - Hashline file editor
+        - Hashline file editor (skylence_edit)
         - sky library (workflow management)
         - sky setup / doctor / config
         - Daemon / background service
         - Other / cross-cutting
     validations:
       required: true
-  - type: checkboxes
-    id: willing
+  - type: textarea
+    id: alternatives
     attributes:
-      label: Contribution
+      label: Alternatives considered
+      description: What have you tried? What workarounds exist today?
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
       options:
+        - label: I have read the [Code of Conduct](https://github.com/skylence-be/.github/blob/main/CODE_OF_CONDUCT.md)
+          required: true
+        - label: I searched existing issues and this has not been requested before
+          required: true
         - label: I am willing to submit a pull request for this
           required: false

@@ -1,7 +1,20 @@
 name: Documentation Issue
 description: Missing, incorrect, or unclear documentation
+title: "[docs]: "
 labels: ["docs"]
+assignees: []
 body:
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Type of problem
+      options:
+        - Missing — topic not documented at all
+        - Incorrect — documented behaviour doesn't match reality
+        - Unclear — confusing or ambiguous wording
+        - Outdated — correct for an older version
+    validations:
+      required: true
   - type: dropdown
     id: section
     attributes:
@@ -19,32 +32,34 @@ body:
         - "Other"
     validations:
       required: true
-  - type: dropdown
-    id: issue-type
-    attributes:
-      label: Type of problem
-      options:
-        - Missing — topic not documented at all
-        - Incorrect — documented behavior doesn't match reality
-        - Unclear — confusing or ambiguous wording
-        - Outdated — correct for an older version
-    validations:
-      required: true
   - type: input
     id: url
     attributes:
-      label: Link to the affected page (if any)
+      label: Link to the affected page
+      placeholder: "https://skylence.be/docs/..."
     validations:
       required: false
   - type: textarea
     id: description
     attributes:
       label: Describe the problem
+      placeholder: |
+        The docs say X but the actual behaviour is Y...
+        The section on Z is missing information about...
     validations:
       required: true
   - type: textarea
     id: suggestion
     attributes:
-      label: Suggested improvement (optional)
+      label: Suggested correction or addition
     validations:
       required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have read the [Code of Conduct](https://github.com/skylence-be/.github/blob/main/CODE_OF_CONDUCT.md)
+          required: true
+        - label: I searched existing issues for duplicates
+          required: true

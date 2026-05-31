@@ -1,25 +1,22 @@
 name: Workflow / .sky Format Issue
 description: Problem with parsing, executing, or linting a .sky workflow file
-labels: ["bug", "workflow", "needs-triage"]
+title: "[workflow]: "
+labels: ["bug", "workflow", "pending triage"]
+assignees: []
 body:
   - type: markdown
     attributes:
       value: |
-        Use this template for issues specific to `.sky` workflow files — parse errors, runtime failures, or unexpected lint results.
-  - type: input
-    id: version
-    attributes:
-      label: Skylence version
-      placeholder: "sha-abc1234"
-    validations:
-      required: true
+        > **General bug?** Use the [Bug Report](?template=bug-report.yml) template instead.
+        > Issues without a minimal reproducing workflow will be closed automatically after 3 days.
   - type: dropdown
     id: failure-mode
     attributes:
       label: Where does the failure occur?
       options:
-        - "sky lint — lint-time parse error"
-        - "sky lint — unexpected lint warning/error"
+        - "sky lint — parse error"
+        - "sky lint — unexpected warning or error"
+        - "sky lint — false positive (valid workflow rejected)"
         - "sky run — workflow fails to start"
         - "sky run — workflow crashes mid-execution"
         - "sky run — wrong trigger matching"
@@ -27,18 +24,11 @@ body:
         - "sky run — chain_from / node ordering issue"
     validations:
       required: true
-  - type: input
-    id: lint-code
-    attributes:
-      label: Lint error code (if applicable)
-      description: e.g. SKY-WF-001, SKY-CFG-003
-      placeholder: "SKY-WF-"
-    validations:
-      required: false
   - type: textarea
     id: workflow
     attributes:
       label: Minimal workflow that reproduces the issue
+      description: Strip it down to the smallest version that still shows the problem.
       render: yaml
     validations:
       required: true
@@ -52,6 +42,40 @@ body:
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: Expected behaviour
     validations:
       required: true
+  - type: input
+    id: lint-code
+    attributes:
+      label: Lint error code (if applicable)
+      placeholder: "SKY-WF-001"
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Skylence version
+      description: Run `sky --version`
+      placeholder: "sha-abc1234"
+    validations:
+      required: true
+  - type: textarea
+    id: system-info
+    attributes:
+      label: System info
+      placeholder: "Paste output of: sky --version && uname -a"
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have read the [Code of Conduct](https://github.com/skylence-be/.github/blob/main/CODE_OF_CONDUCT.md)
+          required: true
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: I ran `sky lint` on the workflow and included the output
+          required: false
